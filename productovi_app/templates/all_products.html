@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Все товары{% endblock %}
+{% block content %}
+    <h1>Все товары</h1>
+    <p>Перечень доступных позиций на складе:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Наименование</th>
+                <th>Стоимость</th>
+                <th style="text-align: right;">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Помидоры</td>
+                <td>250 руб / кг</td>
+                <td style="text-align: right;"><a href="{% url 'cart' %}" style="color: #1a252f; font-weight: bold;">Выбрать</a></td>
+            </tr>
+            <tr>
+                <td>Молоко</td>
+                <td>120 руб / л</td>
+                <td style="text-align: right;"><a href="{% url 'cart' %}" style="color: #1a252f; font-weight: bold;">Выбрать</a></td>
+            </tr>
+            <tr>
+                <td>Мед</td>
+                <td>450 руб / шт</td>
+                <td style="text-align: right;"><a href="{% url 'cart' %}" style="color: #1a252f; font-weight: bold;">Выбрать</a></td>
+            </tr>
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Товары{% endblock %}
+{% block content %}
+    <h1>Каталог продукции</h1>
+    <p>В данном разделе представлены все товары.</p>
+    <div style="display: flex; gap: 15px; margin-top: 25px;">
+        <a href="{% url 'categories' %}" class="btn">Категории товаров</a>
+        <a href="{% url 'all_products' %}" class="btn" style="background:#ffffff; color:#1a252f;">Все товары</a>
+    </div>
+{% endblock %}

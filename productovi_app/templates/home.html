@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+    <h1>Главная страница</h1>
+    <p>Добро пожаловать в продуктовый магазин. Здесь вы можете посмотреть товары, а также узнать информацию о нас.</p>
+    
+    <div style="margin-top: 25px; border-left: 3px solid #1a252f; padding-left: 15px;">
+        <h3>Основные направления деятельности:</h3>
+        <ul style="line-height: 1.8;">
+            <li>Доставка товаров в магазины</li>
+            <li>Общение с клиентами</li>
+            <li>Покупка товаров</li>
+        </ul>
+    </div>
+    <a href="{% url 'all_products' %}" class="btn">Перейти в каталог</a>
+{% endblock %}

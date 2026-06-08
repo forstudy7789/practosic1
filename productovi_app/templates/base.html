@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Учебный проект{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 0 20px; background: #ffffff; color: #333333; }
+        header { background: #f8f9fa; border-bottom: 2px solid #1a252f; padding: 15px 20px; margin-bottom: 30px; margin-top: 10px; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; }
+        h2 { margin: 0; font-size: 22px; color: #1a252f; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; align-items: center; }
+        nav li { position: relative; padding: 5px 0; }
+        nav a { color: #333333; text-decoration: none; font-weight: bold; font-size: 14px; padding: 8px 12px; transition: all 0.2s; }
+        nav a:hover { color: #ffffff; background: #1a252f; }
+        .menu-separator { padding: 0; color: #cccccc; font-weight: normal; margin: 0 4px; user-select: none; }
+        .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #ffffff; padding: 5px 0; min-width: 160px; border: 1px solid #cccccc; border-top: 2px solid #1a252f; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .dropdown li { padding: 0; width: 100%; }
+        .dropdown a { padding: 8px 15px; display: block; width: 100%; font-size: 13px; font-weight: normal; }
+        .dropdown a:hover { background: #f0f2f5; color: #1a252f; }
+        nav li:hover .dropdown { display: block; }
+        .main-content { min-height: 400px; padding: 10px 0; }
+        table, th, td { border: 1px solid #dddddd; border-collapse: collapse; padding: 12px; }
+        table { width: 100%; margin-top: 20px; }
+        th { background: #f8f9fa; text-align: left; border-bottom: 2px solid #1a252f; }
+        .btn { display: inline-block; border: 1px solid #1a252f; background: #1a252f; color: white; padding: 8px 16px; text-decoration: none; font-size: 14px; margin-top: 15px; }
+        .btn:hover { background: #ffffff; color: #1a252f; }
+        footer { border-top: 1px solid #dddddd; margin-top: 40px; padding: 20px 0; font-size: 13px; text-align: center; color: #666666; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h2>МаркетСистема</h2>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Главная</a></li>
+                <li class="menu-separator">|</li>
+                <li>
+                    <a href="{% url 'about' %}">О компании ▾</a>
+                    <ul class="dropdown">
+                        <li><a href="{% url 'contacts' %}">Контакты</a></li>
+                        <li><a href="{% url 'find_us' %}">Как нас найти</a></li>
+                    </ul>
+                </li>
+                <li class="menu-separator">|</li>
+                <li>
+                    <a href="{% url 'products' %}">Товары ▾</a>
+                    <ul class="dropdown">
+                        <li><a href="{% url 'categories' %}">Категории</a></li>
+                        <li><a href="{% url 'all_products' %}">Все товары</a></li>
+                    </ul>
+                </li>
+                <li class="menu-separator">|</li>
+                <li><a href="{% url 'cart' %}">Корзина</a></li>
+                <li class="menu-separator">|</li>
+                <li><a href="{% url 'faq' %}">Вопросы и ответы</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="main-content">
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    <p>Выполнил: Студент группы П-2-23 — 2026 год.</p>

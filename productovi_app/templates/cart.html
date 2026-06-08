@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+    <h1>Корзина покупателя</h1>
+    <p>Список подготовленных к оформлению позиций:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Количество</th>
+                <th>Цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Помидоры</td>
+                <td>2 кг</td>
+                <td>500 руб.</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3 style="text-align: right; margin-top: 25px; color: #1a252f;">Итоговая стоимость: 500 руб.</h3>
+    <button class="btn" style="float: right;" onclick="alert('Заказ сформирован')">Оформить заказ</button>
+{% endblock %}
